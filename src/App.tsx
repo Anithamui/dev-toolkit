@@ -1,11 +1,7 @@
-function App() {
-  return (
-    <div className="min-h-screen bg-slate-100 p-8">
-      <h1 className="text-3xl font-bold text-blue-600">DevToolkit</h1>
+import Header from "./components/Header";
 
-      <p className="mt-2 text-slate-600">Your everyday developer utilities.</p>
-    </div>
-  );
+function App() {
+  return <Header />;
 }
 
 export default App;
