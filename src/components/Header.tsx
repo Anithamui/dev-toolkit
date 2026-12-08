@@ -20,10 +20,12 @@ function Header() {
           />
 
           <input
+            id="tool-search"
+            name="toolSearch"
             type="search"
             aria-label="Search tools"
             placeholder="Search tools..."
-            className="w-64 rounded-lg border border-slate-300 bg-slate-50 py-2 pl-10 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-64 rounded-lg border border-slate-300 bg-slate-50 py-2 pl-10 pr-3 text-sm outline-none hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-colors"
           />
         </div>
 

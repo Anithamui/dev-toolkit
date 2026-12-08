@@ -1,7 +1,10 @@
-import Header from "./components/Header";
-
+import MainLayout from "./layouts/MainLayout";
 function App() {
-  return <Header />;
+  return (
+    <>
+      <MainLayout />
+    </>
+  );
 }
 
 export default App;
