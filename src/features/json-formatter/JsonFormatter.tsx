@@ -1,5 +1,6 @@
 import { Check, CircleAlert, CircleCheck, Copy, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { parseJson } from "./jsonUtils";
 
 const baseButtonClass = `text-sm font-medium text-slate-700 rounded-lg
  enabled:hover:bg-slate-100 enabled:active:bg-slate-200 enabled:cursor-pointer transition-colors
@@ -14,23 +15,6 @@ interface Feedback {
   type: "success" | "error";
   message: string;
 }
-
-type ParsedResult =
-  | { success: true; data: unknown }
-  | { success: false; message: string };
-
-const parseJson = (input: string): ParsedResult => {
-  if (!input.trim()) return { success: false, message: "Please enter JSON" };
-  try {
-    const parsedValue = JSON.parse(input);
-    return { success: true, data: parsedValue };
-  } catch (err) {
-    if (err instanceof Error) {
-      return { success: false, message: `Invalid JSON: ${err.message}` };
-    }
-    return { success: false, message: "Invalid JSON" };
-  }
-};
 
 function JsonFormatter() {
   const [inputValue, setInput] = useState<string>("");
