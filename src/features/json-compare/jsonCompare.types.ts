@@ -1,10 +1,12 @@
+export type JsonObject = { [key: string]: JsonValue };
+
 export type JsonValue =
   | number
   | string
   | boolean
   | null
   | Array<JsonValue>
-  | { [key: string]: JsonValue };
+  | JsonObject;
 
 interface AddedDifference {
   type: "added";
