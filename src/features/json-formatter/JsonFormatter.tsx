@@ -1,15 +1,12 @@
 import { Check, CircleAlert, CircleCheck, Copy, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { parseJson } from "./jsonUtils";
-
-const baseButtonClass = `text-sm font-medium text-slate-700 rounded-lg
- enabled:hover:bg-slate-100 enabled:active:bg-slate-200 enabled:cursor-pointer transition-colors
-  disabled:opacity-50 disabled:cursor-not-allowed
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
-   focus-visible:ring-offset-2`;
-
-const baseTextareaClass = `min-h-80 rounded-lg border border-slate-300 font-mono text-sm p-3
- resize-y focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100`;
+import {
+  baseTextareaClass,
+  baseButtonClass,
+  secondaryButtonClass,
+  ghostButtonClass,
+} from "../../styles/sharedStyles";
 
 interface Feedback {
   type: "success" | "error";
@@ -101,21 +98,21 @@ function JsonFormatter() {
       <div className="flex flex-row mt-2 gap-2 justify-between">
         <div className="flex flex-wrap gap-2">
           <button
-            className={`px-4 py-2 border border-slate-200 bg-white ${baseButtonClass}`}
+            className={`${baseButtonClass} ${secondaryButtonClass}`}
             type="button"
             onClick={() => formatJson(2)}
           >
             Format JSON
           </button>
           <button
-            className={`px-4 py-2 border border-slate-200 bg-white ${baseButtonClass}`}
+            className={`${baseButtonClass} ${secondaryButtonClass}`}
             type="button"
             onClick={() => formatJson(0)}
           >
             Minify
           </button>
           <button
-            className={`px-4 py-2 border border-slate-200 bg-white ${baseButtonClass}`}
+            className={`${baseButtonClass} ${secondaryButtonClass}`}
             type="button"
             onClick={validateJson}
           >
@@ -123,7 +120,7 @@ function JsonFormatter() {
           </button>
         </div>
         <button
-          className={`px-4 py-2 flex items-center gap-1 ${baseButtonClass}`}
+          className={`px-4 py-2 flex items-center gap-1 ${baseButtonClass} ${ghostButtonClass}`}
           type="button"
           onClick={handleClear}
         >
@@ -164,7 +161,7 @@ function JsonFormatter() {
           <textarea
             id="json-input"
             placeholder="Paste your JSON here..."
-            className={`bg-white ${baseTextareaClass}`}
+            className={`bg-white min-h-80 ${baseTextareaClass}`}
             value={inputValue}
             onChange={handleInputChange}
           />
@@ -178,7 +175,7 @@ function JsonFormatter() {
               Output JSON
             </label>
             <button
-              className={`px-2 py-1 inline-flex items-center gap-1 ${baseButtonClass}`}
+              className={`px-2 py-1 inline-flex items-center gap-1 ${baseButtonClass} ${ghostButtonClass}`}
               type="button"
               disabled={!outputValue}
               onClick={handleCopy}
@@ -202,7 +199,7 @@ function JsonFormatter() {
           <textarea
             id="json-output"
             placeholder="Your result will appear here..."
-            className={`bg-slate-100 ${baseTextareaClass}`}
+            className={`bg-slate-100 min-h-80 ${baseTextareaClass}`}
             value={outputValue}
             readOnly
           />
