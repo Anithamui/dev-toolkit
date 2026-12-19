@@ -1,6 +1,6 @@
 import { Check, CircleAlert, CircleCheck, Copy, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
-import { parseJson } from "./jsonUtils";
+import { parseJson } from "../../utils/jsonUtils";
 import {
   baseTextareaClass,
   baseButtonClass,

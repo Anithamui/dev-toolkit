@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compareJson } from "./jsonCompare.utils";
-import type { JsonValue } from "./jsonCompare.types";
+import type { JsonValue } from "../../types/json.types";
 
 describe("compareJson", () => {
   it("should return an empty array when primitive values are equal", () => {

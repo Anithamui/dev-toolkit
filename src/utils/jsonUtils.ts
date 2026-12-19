@@ -1,5 +1,7 @@
+import type { JsonValue } from "../types/json.types";
+
 type ParsedResult =
-  | { success: true; data: unknown }
+  | { success: true; data: JsonValue }
   | { success: false; message: string };
 
 export const parseJson = (input: string): ParsedResult => {

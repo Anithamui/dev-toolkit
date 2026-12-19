@@ -1,8 +1,5 @@
-import type {
-  JsonDifference,
-  JsonObject,
-  JsonValue,
-} from "./jsonCompare.types";
+import type { JsonValue, JsonObject } from "../../types/json.types";
+import type { JsonDifference } from "./jsonCompare.types";
 
 function isJsonObject(value: JsonValue): value is JsonObject {
   if (value === null || Array.isArray(value)) return false;
